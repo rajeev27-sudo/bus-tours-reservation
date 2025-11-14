@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Your Bookings</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            margin: 20px;
+            background-image: url('/static/profile/img/buses.jpg'); /* Update with your image path */
+            background-size: cover;
+            background-position: center;
+            background-attachment: fixed;
+            color: #333;
+        }
+        h2 {
+            color: #fff;
+        }
+        .top-right-btn {
+            position: absolute;
+            top: 20px;
+            right: 20px;
+            background-color: #4CAF50;
+            color: white;
+            padding: 10px 20px;
+            text-decoration: none;
+            border-radius: 5px;
+            font-size: 14px;
+        }
+        .top-right-btn:hover {
+            background-color: #45a049;
+        }
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 20px;
+            background-color: rgba(255, 255, 255, 0.95); /* Make the table background slightly opaque */
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
+        }
+        th, td {
+            border: 1px solid #ddd;
+            padding: 12px;
+            text-align: center;
+        }
+        th {
+            background-color: #333;
+            color: #fff;
+        }
+        tr:nth-child(even) {
+            background-color: rgba(255, 255, 255, 0.8);
+        }
+        tr:hover {
+            background-color: rgba(200, 200, 200, 0.5);
+        }
+        .cancel-btn {
+            background-color: #ff4d4d;
+            color: white;
+            border: none;
+            padding: 8px 16px;
+            cursor: pointer;
+            border-radius: 4px;
+            font-size: 14px;
+        }
+        .cancel-btn:hover {
+            background-color: #e60000;
+        }
+    </style>
+</head>
+<body>
+    <div style="text-align: right; margin-bottom: 20px;">
+        <strong>Welcome, {{ username }}!</strong>
+        <a href="{% url 'profile' %}" class="top-right-btn">Back to Profile</a>
+    </div>
+
+<h2>Your Bookings</h2>
+
+{% if bookings %}
+    <table>
+        <thead>
+            <tr>
+                <th>Package</th>
+                <th>From</th>
+                <th>To</th>
+                <th>Booking Date</th>
+                <th>Travel Date</th>
+                <th>Total People</th>
+                <th>Total Price</th>
+                <th>Status</th>
+                <th>Action</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for booking in bookings %}
+            <tr>
+                <td>{{ booking.package.name }}</td>
+                <td>{{ booking.package.from_place }}</td>
+                <td>{{ booking.package.to_place }}</td>
+                <td>{{ booking.booking_date }}</td>
+                <td>{{ booking.package.start_date }}</td>
+                <td>{{ booking.num_people }}</td>
+                <td>{{ booking.total_price }}</td>
+                <td>{{ booking.status }}</td>
+                <td>
+                    <form action="{% url 'cancel_booking' booking.id %}" method="POST">
+                        {% csrf_token %}
+                        <button type="submit" class="cancel-btn">Cancel</button>
+                    </form>
+                </td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+{% else %}
+    <p>No bookings found.</p>
+{% endif %}
+
+{% if messages %}
+    <div>
+        {% for message in messages %}
+            <p>{{ message }}</p>
+        {% endfor %}
+    </div>
+{% endif %}
+
+</body>
+</html>

@@ -1,0 +1,76 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Package Details</title>
+    <link rel="stylesheet" href="https://stackpath.bootstrapcdn.com/bootstrap/4.5.2/css/bootstrap.min.css" integrity="sha384-DyZvE3J7D3yQQfls/4PH5Ey7HGWJGFztFZ5w1oKq4q5C1jYF/bh57PaNGSTX3lm" crossorigin="anonymous">
+    <link rel="stylesheet" href="{% static 'book/style.css' %}">
+    <style>
+        body {
+            background-color: #b3d1ff;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            margin: 0;
+        }
+        .package-container {
+            background-color: #f8f9fa;
+            border-radius: 8px;
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
+            padding: 20px;
+            max-width: 600px;
+            width: 100%;
+        }
+        .btn-book {
+            width: 100%;
+            font-weight: bold;
+            margin-top: 15px;
+        }
+    </style>
+</head>
+
+<body>
+    <div class="package-container">
+        <h1 class="text-center">Package Details</h1>
+        <div class="card mb-3">
+            <div class="card-body">
+                <h5 class="card-title font-weight-bold">{{ package.name }}</h5>
+                <p class="card-text"><strong>From:</strong> {{ package.from_place }}</p>
+                <p class="card-text"><strong>To:</strong> {{ package.to_place }}</p>
+                <p class="card-text"><strong>Going Date:</strong> {{ package.start_date }}</p>
+                {% if package.return_date %}
+                    <p class="card-text"><strong>Return Date:</strong> {{ package.end_date }}</p>
+                {% endif %}
+                <p class="card-text"><strong>Seats Available:</strong> {{ package.max_group_size }}</p>
+                <p class="card-text"><strong>No Of Days:</strong> {{ package.duration_days }}</p>
+                <p class="card-text"><strong>Activities:</strong> {{ package.included_activities }}</p>
+                <p class="card-text"><strong>Price Per Person:</strong> ${{ package.price_per_person }}</p>
+            </div>
+        </div>
+        
+        <!-- Book Now Button -->
+        <form action="" method="post" id="bookingForm" onsubmit="return confirmSubmission();">
+            {% csrf_token %}
+            <input type="hidden" name="package_id" value="{{ package.id }}">
+            <input type="hidden" name="selected_seats" value="{{ package.max_group_size }}">
+            <button type="submit" class="btn btn-primary btn-book">Book Now</button>
+        </form>
+    </div>
+
+    <!-- Bootstrap and jQuery -->
+    <script src="https://code.jquery.com/jquery-3.5.1.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@4.5.2/dist/js/bootstrap.bundle.min.js"></script>
+
+    <!-- Confirm Booking JavaScript -->
+    <script>
+        function confirmSubmission() {
+            return confirm("Are you sure you want to book?");
+        }
+    </script>
+</body>
+
+</html>

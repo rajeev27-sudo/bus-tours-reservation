@@ -1,0 +1,53 @@
+body {
+    background-image: url(/static/profile/img/buses.jpg);
+    background-color: #c2e1ff; /* Light background for contrast */
+    font-family: Arial, sans-serif; /* Better font for readability */
+}
+
+.container {
+    margin-top: 50px; /* Spacing from the top */
+}
+
+.card {
+    /* background-image: url(/static/profile/img/buses.jpg); */
+    background-color: #e0e4f1; /* White card background */
+    border-radius: 10px; /* Rounded corners */
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1); /* Subtle shadow for depth */
+}
+
+.card-title {
+    font-size: 1.5rem; /* Larger title */
+    color: #343a40; /* Dark text color */
+}
+
+.card-text {
+    font-size: 1.1rem; /* Slightly larger text */
+    color: #000000; /* Gray text color */
+}
+
+.btn {
+    background-color: #ff4646; /* Bootstrap primary color */
+    color: white; /* White text on button */
+    border-radius: 5px; /* Rounded button corners */
+    padding: 10px 20px; /* Padding for the button */
+    text-decoration: none; /* No underline */
+    transition: background-color 0.3s ease; /* Smooth transition */
+}
+
+.btn:hover {
+    background-color: #0056b3; /* Darker blue on hover */
+}
+
+.mt-3 {
+    margin-top: 20px; /* Spacing for the button */
+}
+
+@media (max-width: 768px) {
+    .container {
+        padding: 0 15px; /* Padding for smaller screens */
+    }
+
+    .card {
+        margin: 0; /* Remove margin on smaller screens */
+    }
+}
